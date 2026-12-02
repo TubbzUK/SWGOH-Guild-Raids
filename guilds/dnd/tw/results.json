@@ -96,5 +96,12 @@
   "their_score": 9140,
   "source": "game",
   "opponent": "The Bantha Militia"
+ },
+ "2026-12-02": {
+  "result": "win",
+  "our_score": 17849,
+  "their_score": 11768,
+  "source": "game",
+  "opponent": "SuomiFinlandReborn"
  }
 }

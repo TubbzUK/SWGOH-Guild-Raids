@@ -89,5 +89,12 @@
   "their_score": 10358,
   "source": "game",
   "opponent": "Fortuna Favors the Bold"
+ },
+ "2026-12-02": {
+  "result": "win",
+  "our_score": 27500,
+  "their_score": 11350,
+  "source": "game",
+  "opponent": "DeathPunchRebels"
  }
 }
