@@ -1,10 +1,10 @@
 {
-"date": "2026-12-02",
+"date": "2026-12-03",
 "players": [
 {
 "name": "2legend2",
-"gp": 15745445,
-"gp_char": 10503737,
+"gp": 15747851,
+"gp_char": 10506143,
 "gp_ship": 5241708,
 "skill": 3318,
 "league": "Kyber",
@@ -37,8 +37,8 @@
 },
 {
 "name": "BabyBelgium",
-"gp": 13071037,
-"gp_char": 8451014,
+"gp": 13072177,
+"gp_char": 8452154,
 "gp_ship": 4620023,
 "skill": 3349,
 "league": "Kyber",
@@ -54,19 +54,19 @@
 },
 {
 "name": "Baniss Durron",
-"gp": 15379320,
-"gp_char": 10221254,
+"gp": 15380949,
+"gp_char": 10222883,
 "gp_ship": 5158066,
 "skill": 3141,
 "league": "Kyber",
 "division": 4,
 "mods": {
-"s10": 1476,
+"s10": 1481,
 "s15": 874,
 "s20": 440,
 "s25": 121,
 "six": 1166,
-"mods": 2046
+"mods": 2052
 }
 },
 {
@@ -88,19 +88,19 @@
 },
 {
 "name": "Black Reaper",
-"gp": 15235628,
-"gp_char": 10126513,
+"gp": 15235899,
+"gp_char": 10126784,
 "gp_ship": 5109115,
 "skill": 3209,
 "league": "Kyber",
 "division": 3,
 "mods": {
-"s10": 1409,
+"s10": 1410,
 "s15": 738,
 "s20": 311,
 "s25": 75,
 "six": 907,
-"mods": 2025
+"mods": 2026
 }
 },
 {
@@ -190,18 +190,18 @@
 },
 {
 "name": "DST",
-"gp": 13269778,
-"gp_char": 8647095,
+"gp": 13277683,
+"gp_char": 8655000,
 "gp_ship": 4622683,
 "skill": 3023,
 "league": "Kyber",
 "division": 4,
 "mods": {
-"s10": 959,
-"s15": 481,
+"s10": 960,
+"s15": 483,
 "s20": 145,
 "s25": 35,
-"six": 942,
+"six": 946,
 "mods": 1559
 }
 },
@@ -224,8 +224,8 @@
 },
 {
 "name": "Esonax",
-"gp": 14789315,
-"gp_char": 9646251,
+"gp": 14791592,
+"gp_char": 9648528,
 "gp_ship": 5143064,
 "skill": 2584,
 "league": "Aurodium",
@@ -241,8 +241,8 @@
 },
 {
 "name": "Gernmalille",
-"gp": 14282673,
-"gp_char": 9452279,
+"gp": 14284668,
+"gp_char": 9454274,
 "gp_ship": 4830394,
 "skill": 2836,
 "league": "Aurodium",
@@ -275,8 +275,8 @@
 },
 {
 "name": "Hewatwan",
-"gp": 16085993,
-"gp_char": 10681819,
+"gp": 16088588,
+"gp_char": 10684414,
 "gp_ship": 5404174,
 "skill": 3618,
 "league": "Kyber",
@@ -295,7 +295,7 @@
 "gp": 11785236,
 "gp_char": 7578278,
 "gp_ship": 4206958,
-"skill": 2609,
+"skill": 2665,
 "league": "Chromium",
 "division": 2,
 "mods": {
@@ -326,19 +326,19 @@
 },
 {
 "name": "Kilo Ren",
-"gp": 15539161,
-"gp_char": 10366245,
+"gp": 15541220,
+"gp_char": 10368304,
 "gp_ship": 5172916,
 "skill": 3375,
 "league": "Kyber",
 "division": 2,
 "mods": {
-"s10": 1235,
-"s15": 656,
-"s20": 270,
+"s10": 1243,
+"s15": 657,
+"s20": 271,
 "s25": 58,
-"six": 1201,
-"mods": 1988
+"six": 1207,
+"mods": 1994
 }
 },
 {
@@ -360,19 +360,19 @@
 },
 {
 "name": "Kyojuro Rengoku",
-"gp": 12524954,
-"gp_char": 8476549,
+"gp": 12527173,
+"gp_char": 8478768,
 "gp_ship": 4048405,
 "skill": 2798,
 "league": "Aurodium",
 "division": 3,
 "mods": {
-"s10": 364,
-"s15": 194,
+"s10": 366,
+"s15": 195,
 "s20": 90,
 "s25": 20,
-"six": 306,
-"mods": 954
+"six": 310,
+"mods": 960
 }
 },
 {
@@ -530,18 +530,18 @@
 },
 {
 "name": "Nema Ghyron",
-"gp": 15495600,
-"gp_char": 10246059,
+"gp": 15498487,
+"gp_char": 10248946,
 "gp_ship": 5249541,
 "skill": 3284,
 "league": "Kyber",
 "division": 3,
 "mods": {
 "s10": 1316,
-"s15": 835,
-"s20": 535,
+"s15": 836,
+"s20": 536,
 "s25": 142,
-"six": 1348,
+"six": 1352,
 "mods": 1877
 }
 },
@@ -564,19 +564,19 @@
 },
 {
 "name": "R0gue15W01f",
-"gp": 14127306,
-"gp_char": 9209367,
+"gp": 14128990,
+"gp_char": 9211051,
 "gp_ship": 4917939,
 "skill": 3154,
 "league": "Kyber",
 "division": 3,
 "mods": {
-"s10": 984,
+"s10": 987,
 "s15": 533,
 "s20": 257,
 "s25": 61,
-"six": 973,
-"mods": 1827
+"six": 976,
+"mods": 1833
 }
 },
 {
@@ -615,8 +615,8 @@
 },
 {
 "name": "Ren Baleton",
-"gp": 14253903,
-"gp_char": 9302377,
+"gp": 14254104,
+"gp_char": 9302578,
 "gp_ship": 4951526,
 "skill": 3229,
 "league": "Kyber",
@@ -626,14 +626,14 @@
 "s15": 532,
 "s20": 209,
 "s25": 44,
-"six": 1016,
+"six": 1019,
 "mods": 1974
 }
 },
 {
 "name": "Rico4eveR",
-"gp": 15400011,
-"gp_char": 10296617,
+"gp": 15401151,
+"gp_char": 10297757,
 "gp_ship": 5103394,
 "skill": 3173,
 "league": "Kyber",
@@ -649,10 +649,10 @@
 },
 {
 "name": "Rivahsong",
-"gp": 13620730,
-"gp_char": 8928482,
+"gp": 13627411,
+"gp_char": 8935163,
 "gp_ship": 4692248,
-"skill": 3274,
+"skill": 3191,
 "league": "Kyber",
 "division": 3,
 "mods": {
@@ -700,18 +700,18 @@
 },
 {
 "name": "Sabersmith",
-"gp": 14858668,
-"gp_char": 9848210,
+"gp": 14861594,
+"gp_char": 9851136,
 "gp_ship": 5010458,
 "skill": 2575,
 "league": "Chromium",
 "division": 3,
 "mods": {
 "s10": 1393,
-"s15": 694,
-"s20": 242,
+"s15": 695,
+"s20": 243,
 "s25": 32,
-"six": 1371,
+"six": 1375,
 "mods": 2036
 }
 },
@@ -734,9 +734,9 @@
 },
 {
 "name": "Scruffy Nerf Herder",
-"gp": 14672355,
-"gp_char": 9734586,
-"gp_ship": 4937769,
+"gp": 14673908,
+"gp_char": 9735725,
+"gp_ship": 4938183,
 "skill": 3442,
 "league": "Kyber",
 "division": 2,
@@ -819,18 +819,18 @@
 },
 {
 "name": "Λ s h e",
-"gp": 14535765,
-"gp_char": 9479702,
+"gp": 14535950,
+"gp_char": 9479887,
 "gp_ship": 5056063,
 "skill": 3285,
 "league": "Kyber",
 "division": 3,
 "mods": {
-"s10": 1131,
-"s15": 584,
-"s20": 270,
+"s10": 1132,
+"s15": 585,
+"s20": 271,
 "s25": 51,
-"six": 920,
+"six": 923,
 "mods": 2010
 }
 },

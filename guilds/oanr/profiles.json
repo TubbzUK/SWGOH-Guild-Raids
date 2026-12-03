@@ -1,5 +1,5 @@
 {
-"date": "2026-12-02",
+"date": "2026-12-03",
 "players": [
 {
 "name": "Aserius",
@@ -189,16 +189,33 @@
 }
 },
 {
+"name": "Dark Helmet",
+"gp": 13858343,
+"gp_char": 9189930,
+"gp_ship": 4668413,
+"skill": 3107,
+"league": "Kyber",
+"division": 4,
+"mods": {
+"s10": 553,
+"s15": 236,
+"s20": 167,
+"s25": 59,
+"six": 406,
+"mods": 1949
+}
+},
+{
 "name": "DarthShuka",
-"gp": 13463895,
-"gp_char": 8842979,
-"gp_ship": 4620916,
+"gp": 13465317,
+"gp_char": 8844198,
+"gp_ship": 4621119,
 "skill": 3176,
 "league": "Kyber",
 "division": 3,
 "mods": {
-"s10": 318,
-"s15": 151,
+"s10": 319,
+"s15": 152,
 "s20": 75,
 "s25": 14,
 "six": 344,
@@ -207,8 +224,8 @@
 },
 {
 "name": "DarthVenatus",
-"gp": 14648393,
-"gp_char": 9743184,
+"gp": 14648478,
+"gp_char": 9743269,
 "gp_ship": 4905209,
 "skill": 3274,
 "league": "Kyber",
@@ -257,6 +274,23 @@
 }
 },
 {
+"name": "Doomskol",
+"gp": 10168529,
+"gp_char": 6469638,
+"gp_ship": 3698891,
+"skill": 2997,
+"league": "Kyber",
+"division": 4,
+"mods": {
+"s10": 386,
+"s15": 185,
+"s20": 93,
+"s25": 23,
+"six": 268,
+"mods": 910
+}
+},
+{
 "name": "EmperorArteta",
 "gp": 15350406,
 "gp_char": 10226331,
@@ -292,8 +326,8 @@
 },
 {
 "name": "Fleshstorm",
-"gp": 14104264,
-"gp_char": 9213723,
+"gp": 14105614,
+"gp_char": 9215073,
 "gp_ship": 4890541,
 "skill": 2818,
 "league": "Aurodium",
@@ -326,9 +360,9 @@
 },
 {
 "name": "HedaLeia",
-"gp": 14426163,
-"gp_char": 9522024,
-"gp_ship": 4904139,
+"gp": 14426457,
+"gp_char": 9522287,
+"gp_ship": 4904170,
 "skill": 3012,
 "league": "Kyber",
 "division": 4,
@@ -445,8 +479,8 @@
 },
 {
 "name": "Lannavo",
-"gp": 14458084,
-"gp_char": 9484815,
+"gp": 14460825,
+"gp_char": 9487556,
 "gp_ship": 4973269,
 "skill": 2911,
 "league": "Aurodium",
@@ -503,7 +537,7 @@
 "league": "Kyber",
 "division": 4,
 "mods": {
-"s10": 1020,
+"s10": 1021,
 "s15": 465,
 "s20": 162,
 "s25": 34,
@@ -513,26 +547,26 @@
 },
 {
 "name": "Opus",
-"gp": 16190821,
-"gp_char": 10860746,
+"gp": 16197282,
+"gp_char": 10867207,
 "gp_ship": 5330075,
 "skill": 3249,
 "league": "Kyber",
 "division": 3,
 "mods": {
-"s10": 1413,
+"s10": 1423,
 "s15": 867,
 "s20": 388,
 "s25": 59,
-"six": 1328,
-"mods": 2034
+"six": 1329,
+"mods": 2058
 }
 },
 {
 "name": "Pollocannon",
-"gp": 6659541,
-"gp_char": 4242714,
-"gp_ship": 2416827,
+"gp": 6667072,
+"gp_char": 4247512,
+"gp_ship": 2419560,
 "skill": 2183,
 "league": "Bronzium",
 "division": 4,
@@ -541,8 +575,8 @@
 "s15": 35,
 "s20": 7,
 "s25": 4,
-"six": 50,
-"mods": 440
+"six": 51,
+"mods": 445
 }
 },
 {
@@ -581,8 +615,8 @@
 },
 {
 "name": "Quank33",
-"gp": 13107002,
-"gp_char": 8671826,
+"gp": 13108155,
+"gp_char": 8672979,
 "gp_ship": 4435176,
 "skill": 2729,
 "league": "Aurodium",
@@ -598,15 +632,15 @@
 },
 {
 "name": "Rekt",
-"gp": 15350705,
-"gp_char": 10372491,
-"gp_ship": 4978214,
+"gp": 15350866,
+"gp_char": 10372603,
+"gp_ship": 4978263,
 "skill": 3151,
 "league": "Kyber",
 "division": 3,
 "mods": {
 "s10": 760,
-"s15": 333,
+"s15": 334,
 "s20": 134,
 "s25": 28,
 "six": 813,
@@ -615,8 +649,8 @@
 },
 {
 "name": "Rikie1",
-"gp": 13496039,
-"gp_char": 9027818,
+"gp": 13498622,
+"gp_char": 9030401,
 "gp_ship": 4468221,
 "skill": 2758,
 "league": "Aurodium",
@@ -666,19 +700,19 @@
 },
 {
 "name": "steeeaaaddd",
-"gp": 12685677,
-"gp_char": 8132019,
-"gp_ship": 4553658,
+"gp": 12683571,
+"gp_char": 8131050,
+"gp_ship": 4552521,
 "skill": 3159,
 "league": "Kyber",
 "division": 3,
 "mods": {
-"s10": 895,
-"s15": 383,
-"s20": 182,
+"s10": 891,
+"s15": 385,
+"s20": 185,
 "s25": 57,
 "six": 561,
-"mods": 1677
+"mods": 1672
 }
 },
 {
@@ -717,9 +751,9 @@
 },
 {
 "name": "TickTock",
-"gp": 14699703,
+"gp": 14700753,
 "gp_char": 9768968,
-"gp_ship": 4930735,
+"gp_ship": 4931785,
 "skill": 3211,
 "league": "Kyber",
 "division": 3,
@@ -751,8 +785,8 @@
 },
 {
 "name": "Trojan",
-"gp": 12768181,
-"gp_char": 8354063,
+"gp": 12771613,
+"gp_char": 8357495,
 "gp_ship": 4414118,
 "skill": 2022,
 "league": "Carbonite",
@@ -768,8 +802,8 @@
 },
 {
 "name": "Viggen",
-"gp": 14344000,
-"gp_char": 9525743,
+"gp": 14345818,
+"gp_char": 9527561,
 "gp_ship": 4818257,
 "skill": 2612,
 "league": "Aurodium",
