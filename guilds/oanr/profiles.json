@@ -190,9 +190,9 @@
 },
 {
 "name": "Dark Helmet",
-"gp": 13858343,
+"gp": 13861397,
 "gp_char": 9189930,
-"gp_ship": 4668413,
+"gp_ship": 4671467,
 "skill": 3107,
 "league": "Kyber",
 "division": 4,
@@ -326,8 +326,8 @@
 },
 {
 "name": "Fleshstorm",
-"gp": 14105614,
-"gp_char": 9215073,
+"gp": 14108346,
+"gp_char": 9217805,
 "gp_ship": 4890541,
 "skill": 2818,
 "league": "Aurodium",
@@ -734,8 +734,8 @@
 },
 {
 "name": "Talyn Stormborn",
-"gp": 14166717,
-"gp_char": 9259609,
+"gp": 14171500,
+"gp_char": 9264392,
 "gp_ship": 4907108,
 "skill": 2624,
 "league": "Aurodium",
@@ -819,18 +819,18 @@
 },
 {
 "name": "Xzartor",
-"gp": 14610403,
-"gp_char": 9655696,
+"gp": 14612217,
+"gp_char": 9657510,
 "gp_ship": 4954707,
 "skill": 3354,
 "league": "Kyber",
 "division": 2,
 "mods": {
 "s10": 999,
-"s15": 595,
+"s15": 596,
 "s20": 77,
 "s25": 8,
-"six": 747,
+"six": 751,
 "mods": 1818
 }
 },
