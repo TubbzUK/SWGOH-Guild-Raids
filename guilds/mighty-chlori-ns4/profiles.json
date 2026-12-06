@@ -1,5 +1,5 @@
 {
-"date": "2026-12-05",
+"date": "2026-12-06",
 "players": [
 {
 "name": "13ye 13ye",
@@ -139,8 +139,8 @@
 },
 {
 "name": "ChUbByWooKie",
-"gp": 15839192,
-"gp_char": 10625089,
+"gp": 15839610,
+"gp_char": 10625507,
 "gp_ship": 5214103,
 "skill": 3465,
 "league": "Kyber",
@@ -148,16 +148,16 @@
 "mods": {
 "s10": 1559,
 "s15": 818,
-"s20": 283,
+"s20": 284,
 "s25": 46,
-"six": 1490,
+"six": 1494,
 "mods": 2058
 }
 },
 {
 "name": "Chucksax",
-"gp": 16488081,
-"gp_char": 11048895,
+"gp": 16488450,
+"gp_char": 11049264,
 "gp_ship": 5439186,
 "skill": 3532,
 "league": "Kyber",
@@ -182,7 +182,7 @@
 "mods": {
 "s10": 1360,
 "s15": 767,
-"s20": 430,
+"s20": 431,
 "s25": 97,
 "six": 1360,
 "mods": 2058
@@ -224,8 +224,8 @@
 },
 {
 "name": "DarthMuzza",
-"gp": 16509879,
-"gp_char": 11073435,
+"gp": 16515289,
+"gp_char": 11078845,
 "gp_ship": 5436444,
 "skill": 3472,
 "league": "Kyber",
@@ -241,14 +241,14 @@
 },
 {
 "name": "Dulce Periculum",
-"gp": 15904785,
-"gp_char": 10678683,
-"gp_ship": 5226102,
+"gp": 15904989,
+"gp_char": 10678779,
+"gp_ship": 5226210,
 "skill": 3312,
 "league": "Kyber",
 "division": 2,
 "mods": {
-"s10": 710,
+"s10": 711,
 "s15": 266,
 "s20": 79,
 "s25": 14,
@@ -411,8 +411,8 @@
 },
 {
 "name": "LordBaxter",
-"gp": 16289806,
-"gp_char": 10932824,
+"gp": 16292083,
+"gp_char": 10935101,
 "gp_ship": 5356982,
 "skill": 3519,
 "league": "Kyber",
@@ -428,8 +428,8 @@
 },
 {
 "name": "MC Eckle Amadeus Merasska",
-"gp": 17834953,
-"gp_char": 11996025,
+"gp": 17837839,
+"gp_char": 11998911,
 "gp_ship": 5838928,
 "skill": 3534,
 "league": "Kyber",
@@ -479,8 +479,8 @@
 },
 {
 "name": "MINI DarthMaximus",
-"gp": 15111630,
-"gp_char": 10034069,
+"gp": 15112050,
+"gp_char": 10034489,
 "gp_ship": 5077561,
 "skill": 3357,
 "league": "Kyber",
@@ -547,19 +547,19 @@
 },
 {
 "name": "MolEliza II",
-"gp": 15862358,
-"gp_char": 10609059,
-"gp_ship": 5253299,
+"gp": 15862405,
+"gp_char": 10609459,
+"gp_ship": 5252946,
 "skill": 3564,
 "league": "Kyber",
 "division": 2,
 "mods": {
-"s10": 1494,
-"s15": 1038,
-"s20": 610,
+"s10": 1495,
+"s15": 1041,
+"s20": 611,
 "s25": 161,
-"six": 1506,
-"mods": 2012
+"six": 1507,
+"mods": 2013
 }
 },
 {
@@ -649,8 +649,8 @@
 },
 {
 "name": "RY KRU",
-"gp": 15783569,
-"gp_char": 10605593,
+"gp": 15786076,
+"gp_char": 10608100,
 "gp_ship": 5177976,
 "skill": 3267,
 "league": "Kyber",
@@ -700,8 +700,8 @@
 },
 {
 "name": "SW Tier1 4 Riot",
-"gp": 15358724,
-"gp_char": 10269503,
+"gp": 15360621,
+"gp_char": 10271400,
 "gp_ship": 5089221,
 "skill": 3305,
 "league": "Kyber",
@@ -717,18 +717,18 @@
 },
 {
 "name": "tek",
-"gp": 16470139,
-"gp_char": 11113410,
-"gp_ship": 5356729,
+"gp": 16470038,
+"gp_char": 11113420,
+"gp_ship": 5356618,
 "skill": 3628,
 "league": "Kyber",
 "division": 1,
 "mods": {
 "s10": 1653,
 "s15": 1052,
-"s20": 488,
+"s20": 487,
 "s25": 98,
-"six": 1467,
+"six": 1468,
 "mods": 2058
 }
 },
@@ -802,8 +802,8 @@
 },
 {
 "name": "Val Marious",
-"gp": 15078059,
-"gp_char": 9977361,
+"gp": 15080703,
+"gp_char": 9980005,
 "gp_ship": 5100698,
 "skill": 2914,
 "league": "Aurodium",
@@ -836,8 +836,8 @@
 },
 {
 "name": "Your Mom",
-"gp": 15586733,
-"gp_char": 10398017,
+"gp": 15588935,
+"gp_char": 10400219,
 "gp_ship": 5188716,
 "skill": 3277,
 "league": "Kyber",
