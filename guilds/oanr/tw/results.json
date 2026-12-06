@@ -113,5 +113,12 @@
   "our_score": null,
   "their_score": null,
   "opponent": "Annihilator again"
+ },
+ "2026-12-06": {
+  "result": "loss",
+  "our_score": 11940,
+  "their_score": 26421,
+  "source": "game",
+  "opponent": "Zebra Starfighters"
  }
 }
