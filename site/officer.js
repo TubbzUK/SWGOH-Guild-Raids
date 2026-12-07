@@ -239,6 +239,7 @@
       { key: "platoons", label: "RotE platoons", note: "Platoon planner" },
       { key: "effectiveness", label: "Guild effectiveness", note: "Effectiveness page" },
       { key: "player", label: "Player stats", note: "Each member's own page" },
+      { key: "rote-map", label: "RotE map (not a banner)", note: "A screenshot of the in-game Rise of the Empire map, shown from the 🗺 RotE map button on the platoons page" },
     ];
     const src = k => map[k] || "";
     const repoPath = p => p.startsWith("img/") ? "site/" + p.split("?")[0] : p.startsWith("banners/") ? "raids/" + p.split("?")[0].slice(8) : "";

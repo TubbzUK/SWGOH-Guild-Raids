@@ -100,6 +100,30 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-
 th{font-weight:600;color:var(--text-2)}
 td.empty{color:var(--bad);font-weight:500}
 .opblock{margin-bottom:16px}
+/* "By operation": each operation laid out like the game's platoon screen */
+.opgrid-wrap{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));align-items:start}
+.opg{border-radius:14px;border:1.5px solid #3f8fd8;background:linear-gradient(180deg,#14305a,#0b1a33 60%,#091426);color:#e8f1ff;box-shadow:0 6px 18px rgba(0,20,60,.25);overflow:hidden}
+.opg-h{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(180deg,rgba(90,170,255,.22),rgba(90,170,255,.05));border-bottom:1px solid rgba(120,180,255,.35)}
+.opg-h b{font:700 16px var(--f-head,var(--font-ui));letter-spacing:.02em;color:#fff;flex:1}
+.opg-h .cnt{font:700 13px var(--font-ui);padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(120,180,255,.45)}
+.opg-h .cnt.full{background:#1f7a33;border-color:#4cd06a}
+.opg-h .pbadge text{fill:#cfe3ff}
+.opg-b{padding:12px 10px 14px}
+.opg-row{display:grid;grid-template-columns:22px repeat(5,minmax(0,1fr));gap:6px;align-items:start;margin-bottom:8px}
+.opg-row .rn{font:700 11px var(--font-ui);color:#8fb6e8;align-self:center;text-align:center}
+.ot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:0;padding:6px 3px 7px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(120,180,255,.15)}
+.ot .pic{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #6fa8e8;background:#0a1324;display:grid;place-items:center;font:700 14px var(--font-ui);color:#cfe3ff}
+.ot .pic.ship{border-radius:12px}.ot .pic.gl{border-color:#f5c542;box-shadow:0 0 0 2px rgba(245,197,66,.4)}
+.ot .pic.r9{border-color:#ff6b6b}.ot .pic.r7{border-color:#c48cff}.ot .pic.r5{border-color:#5fb0ff}
+.ot .un{font-size:11px;line-height:1.2;color:#bcd4f2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.ot .who{font:700 11.5px var(--font-ui);color:#fff;background:rgba(0,0,0,.4);border-radius:6px;padding:2px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ot .who.none{color:#ff9a9a;background:rgba(160,30,30,.35)}
+.ot .lv{font:700 10px var(--font-ui);color:#cfe3ff}
+.ot.me{background:rgba(245,197,66,.16);border-color:#f5c542;box-shadow:0 0 0 1px #f5c542 inset}
+.ot.me .who{background:#f5c542;color:#2a1d00}
+.ot.dim{opacity:.32}
+.ot.dim .who{visibility:hidden}
+.mview{display:inline-flex;gap:6px;margin:0 0 12px}
 .opblock h3{margin-bottom:4px}
 .warn{background:var(--bad-bg);border-radius:4px;padding:10px 12px;font-size:13px;margin-bottom:12px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -152,6 +176,19 @@ dialog.drawer::backdrop{background:rgba(10,14,22,.55)}
 .phchip b{font-family:var(--f-head);font-size:16px;margin-left:4px}
 .task{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-bottom:10px}
 .task h3{margin-bottom:6px}
+/* planet + operation on a member's cards, and the whole map */
+.taskh{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.taskh h3{margin:0;flex:1;min-width:180px}
+.taskh .pbadge{flex:none}
+.taskh .minimap{flex:none;width:200px;max-width:42vw;height:auto}
+.mapbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface);font:600 12.5px var(--font-ui);color:var(--text);cursor:pointer;margin:0 6px 10px 0;vertical-align:top}
+.mapdlg{width:min(1100px,96vw);max-height:92vh;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);padding:0}
+.mapdlg::backdrop{background:rgba(5,8,15,.6)}
+.mapdlg-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.mapdlg-h b{margin-right:auto}
+#mapBody{padding:14px 16px;overflow:auto;max-height:calc(92vh - 64px)}
+#mapBody img{width:100%;height:auto;border-radius:10px;display:block}
+#mapBody svg{width:100%;height:auto;display:block}
 .task ul{list-style:none;margin:0;padding:0;font-size:14px}
 .task li{padding:3px 0;border-top:1px dashed var(--line)}
 .task li small{color:var(--text-2)}
@@ -492,6 +529,8 @@ html.cardmode .lede,html.cardmode #mainbar,html.cardmode #savedInfo,html.cardmod
     <button class="btn" data-open="ops">Open the planner</button>
   </section>
 
+  <button type="button" class="mapbtn" id="mapBtn">🗺 RotE map</button>
+  <dialog id="mapDlg" class="mapdlg" aria-label="Rise of the Empire map"><div class="mapdlg-h"><b>Rise of the Empire map</b><span id="mapTabs"></span><button type="button" class="btn" id="mapClose">Close</button></div><div id="mapBody"></div></dialog>
   <details class="planets" id="planetSum" hidden><summary id="planetSumTitle">🪐 Planets to fill</summary><div id="planetSumBody"></div></details>
   <div class="savebar" id="savedInfo" hidden=""></div>
   <div class="row" id="mainbar" hidden="" style="margin-bottom:12px"><button class="btn" id="assignBtn" aria-pressed="true">Assignments</button><button class="btn" id="summaryBtn" aria-pressed="false">Summary</button><button class="btn" id="reqBtn" aria-pressed="false">Requirements</button><button class="btn" id="missingBtn" aria-pressed="false">Missing platoons</button><button class="btn" id="simBtn" aria-pressed="false">Simulate</button><button class="btn" id="toonBtn" aria-pressed="false">Toon lookup</button></div>
@@ -1107,7 +1146,7 @@ function loadUnitPics(){
     const img=new Map(),lv=new Map();
     ((d&&d.units)||[]).forEach(u=>{{const x={img:u.img,ship:!!u.ship};img.set(norm(u.id),x);img.set(norm(u.name),x)}});
     ((d&&d.players)||[]).forEach(p=>{const m=new Map();(p.u||[]).forEach(([i,stars,gear,relic])=>{const u=d.units[i];if(u){const v={stars,gear,relic};m.set(norm(u.id),v);m.set(norm(u.name),v)}});lv.set(norm(p.name),m)});
-    UIMG={img,lv};if(WHO)render();if(!$('#missing').hidden)renderMissing();return UIMG});
+    UIMG={img,lv};if(WHO||VIEW==='ops')render();if(!$('#missing').hidden)renderMissing();return UIMG});
   return UIMGload;
 }
 function unitPic(s,l,extra){
@@ -1124,6 +1163,76 @@ function unitTile(s,who){
   const lvl=l?(ship?`${l.stars}★`:l.gear>=13?`R${l.relic??0}`:`G${l.gear}`):'';
   return `<div class="utile">${pic}<div style="min-width:0"><div class="nm">${esc(s.unit)}</div><div class="meta">${lvl?`<span class="lv">${lvl}</span>`:''}${s.gl?'<span class="gl">GL</span>':''}${tags(s)}${s.row!=null?`<span>row ${s.row}</span>`:''}</div></div></div>`;
 }
+// ---------- the Rise of the Empire map: 6 phases left to right, dark side / mixed / light side top to bottom ----------
+const ROTE=[
+  ['Mustafar',1,'DS',['#ff8a3d','#6b1606']],['Corellia',1,'Mix',['#d6b98a','#5a4630']],['Coruscant',1,'LS',['#ffd27a','#4a3a8a']],
+  ['Geonosis',2,'DS',['#e0a060','#6a3410']],['Felucia',2,'Mix',['#9be26a','#2a6a3a']],['Bracca',2,'LS',['#a8b4c0','#3a4450']],
+  ['Dathomir',3,'DS',['#e05a5a','#3a0a14']],['Tatooine',3,'Mix',['#f0d08a','#9a6a2a']],['Kashyyyk',3,'LS',['#6ad08a','#1a4a2a']],['Zeffo',3,'LS',['#c8d8e8','#4a6a8a'],1],
+  ['Haven-class Medical Station',4,'DS',['#c0c8d8','#3a4458']],['Kessel',4,'Mix',['#c8a0e0','#3a2a5a']],['Lothal',4,'LS',['#e8d8a0','#6a8a4a']],['Mandalore',4,'Mix',['#a0b8d8','#2a3a5a'],1],
+  ['Malachor',5,'DS',['#8a8aa0','#14141e']],['Vandor',5,'Mix',['#d8e8f0','#5a7a9a']],['Ring of Kafrene',5,'LS',['#b0a8d0','#2a2448']],
+  ['Death Star',6,'DS',['#9aa0aa','#22262e']],['Hoth',6,'Mix',['#f0f8ff','#8aa8c8']],['Scarif',6,'LS',['#7ad8e8','#0a5a7a']]];
+const LANE={DS:{y:0,label:'Dark side',col:'#e05656'},Mix:{y:1,label:'Mixed',col:'#b06cf0'},LS:{y:2,label:'Light side',col:'#4c9ef0'}};
+const planetInfo=full=>{const n=String(full||'').replace(/\s*\((DS|LS|Mix)\)\s*$/i,'').trim().toLowerCase();return ROTE.find(r=>r[0].toLowerCase()===n)};
+let gradN=0;
+function sphere(r,cx,cy,info,ring,id){const g='pg'+(++gradN)+(id||'');const [a,b]=info?info[3]:['#aab','#334'];const nm=info?info[0]:'';
+  const extra=nm==='Death Star'?`<circle cx="${cx-r*.32}" cy="${cy-r*.3}" r="${r*.22}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="${r*.08}"/><path d="M${cx-r} ${cy+r*.05}H${cx+r}" stroke="rgba(0,0,0,.35)" stroke-width="${r*.06}"/>`
+    :nm==='Ring of Kafrene'?`<ellipse cx="${cx}" cy="${cy}" rx="${r*1.45}" ry="${r*.38}" fill="none" stroke="rgba(220,210,255,.75)" stroke-width="${r*.12}" transform="rotate(-18 ${cx} ${cy})"/>`
+    :nm==='Haven-class Medical Station'?`<rect x="${cx-r*.7}" y="${cy-r*.18}" width="${r*1.4}" height="${r*.36}" rx="${r*.1}" fill="rgba(255,255,255,.55)"/>`
+    :nm==='Hoth'||nm==='Vandor'?`<path d="M${cx-r*.8} ${cy-r*.45}Q${cx} ${cy-r*.65} ${cx+r*.8} ${cy-r*.45}" stroke="rgba(255,255,255,.7)" stroke-width="${r*.12}" fill="none"/>`:'';
+  return `<defs><radialGradient id="${g}" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs>`+
+    (ring?`<circle cx="${cx}" cy="${cy}" r="${r+4}" fill="none" stroke="${ring}" stroke-width="3"/>`:'')+`<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${g})"/>${extra}`}
+// a planet with its six operations, the card's one lit up
+function planetBadge(full,op){const info=planetInfo(full),lane=LANE[info?info[2]:'Mix'];const n=+op;
+  const pos=[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]];
+  return `<svg class="pbadge" width="118" height="52" viewBox="0 0 118 52" role="img" aria-label="${esc(full)}, operation ${esc(op)}">${sphere(21,25,26,info,lane.col)}
+    ${pos.map(([x,y],i)=>`<g><rect x="${56+x*21}" y="${6+y*21}" width="18" height="18" rx="4" fill="${i+1===n?lane.col:'transparent'}" stroke="${i+1===n?lane.col:'var(--border)'}" stroke-width="1.5"/><text x="${65+x*21}" y="${19+y*21}" text-anchor="middle" font-size="10" font-weight="700" fill="${i+1===n?'#fff':'var(--muted)'}">${i+1}</text></g>`).join('')}</svg>`}
+// the whole map, small (one planet lit) or large (labels, and which planets the guild is filling)
+function roteMap(hiFull,big,filling){const hi=planetInfo(hiFull);const W=big?1000:200,H=big?430:66,padL=big?92:4,padT=big?36:4;
+  const cw=(W-padL-6)/6,rh=(H-padT-6)/3,r=big?28:6.5;
+  let out=`<svg class="${big?'bigmap':'minimap'}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Rise of the Empire map${hi?', '+esc(hi[0])+' in phase '+hi[1]:''}">`;
+  out+=`<rect x="0" y="0" width="${W}" height="${H}" rx="${big?14:8}" fill="#070b16"/>`;
+  for(let i=0;i<60;i++){const x=(i*137.5%W),y=((i*71.3)%H);out+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${big?1:.5}" fill="rgba(255,255,255,${.15+(i%5)*.08})"/>`}
+  Object.values(LANE).forEach(l=>{const y=padT+l.y*rh+rh/2;out+=`<path d="M${padL} ${y}H${W-6}" stroke="${l.col}" stroke-opacity=".35" stroke-width="${big?2:1}" stroke-dasharray="${big?'6 6':'2 3'}"/>`;
+    if(big)out+=`<text x="12" y="${y+5}" font-size="14" font-weight="700" fill="${l.col}">${l.label}</text>`});
+  for(let p=1;p<=6;p++){const x=padL+(p-1)*cw+cw/2;if(big)out+=`<text x="${x}" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="rgba(255,255,255,.75)" letter-spacing="1.5">PHASE ${p}</text>`;
+    if(p>1)out+=`<path d="M${padL+(p-1)*cw} ${padT}V${H-6}" stroke="rgba(255,255,255,.08)"/>`}
+  ROTE.forEach(info=>{const l=LANE[info[2]],bonus=info[4];const x=padL+(info[1]-1)*cw+cw/2+(bonus?cw*.36:0),y=padT+l.y*rh+rh/2+(bonus?rh*.5*(l.y===2?-1:1):0);   // bonus planets sit between the lanes
+    const isHi=hi&&hi[0]===info[0],fill=filling&&filling.has(info[0]);
+    const rr=bonus?r*.6:r;out+=`<g opacity="${hi&&!isHi?.55:1}">${sphere(rr,bonus?x:x-(big?0:0),y,info,isHi?'#ffd54a':big&&fill?l.col:'')}`;
+    if(big)out+=`<text x="${x}" y="${y+rr+16}" text-anchor="middle" font-size="12" font-weight="600" fill="#e8ecf5">${esc(info[0]==='Haven-class Medical Station'?'Haven Medical':info[0])}${bonus?' ★':''}</text>`;
+    out+='</g>'});
+  if(big)out+=`<text x="${W-10}" y="${H-10}" text-anchor="end" font-size="11" fill="rgba(255,255,255,.55)">★ bonus planet${filling?' · ringed: planets this guild is filling':''}</text>`;
+  return out+'</svg>'}
+async function openMap(){
+  const dlg=$('#mapDlg');let pic='';
+  try{const m=await (window.RaidTheme&&RaidTheme.loadBanners?RaidTheme.loadBanners():Promise.resolve({}));pic=(m||{})['rote-map']||''}catch(e){}
+  const filling=new Set();try{(RESULT?RESULT.slots:[]).forEach(s=>{const i=planetInfo(s.planet);if(i)filling.add(i[0])})}catch(e){}
+  const show=w=>{$('#mapBody').innerHTML=w==='pic'?`<img src="${esc(pic)}" alt="The Rise of the Empire map in the game">`:roteMap('',true,filling.size?filling:null);
+    document.querySelectorAll('#mapTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===w))};
+  $('#mapTabs').innerHTML=pic?`<button type="button" class="phchip" data-m="pic">In-game map</button><button type="button" class="phchip" data-m="drawn">Planets by phase</button>`:'';
+  document.querySelectorAll('#mapTabs button').forEach(b=>b.onclick=()=>show(b.dataset.m));
+  show(pic?'pic':'drawn');
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+}
+// an operation as the game shows it: rows of five unit pictures, each with the member placing it.
+// With a name picked (me), only their slots are named and lit; the rest are faded.
+function opsGrid(ss,me){
+  const g=new Map();ss.forEach(s=>{const k=s.planet+'\u0000'+s.op;if(!g.has(k))g.set(k,[]);g.get(k).push(s)});
+  let out='';
+  for(const[k,a]of g){const[pl,op]=k.split('\u0000');
+    if(me&&!a.some(s=>s.player===me))continue;
+    const f=a.filter(s=>s.player).length,mine=me?a.filter(s=>s.player===me).length:0;
+    const rows=new Map();a.forEach((s,i)=>{const r=s.row??(Math.floor(i/5)+1);if(!rows.has(r))rows.set(r,[]);rows.get(r).push(s)});
+    const m=UIMG||{lv:new Map()};
+    const tile=s=>{const v=s.player?(m.lv.get(norm(s.player))||new Map()):new Map(),l=v.get(s.key)||v.get(s.nameKey)||v.get(norm(s.unit));
+      const isMe=me&&s.player===me,cls=me?(isMe?'me':'dim'):'';
+      const lvl=l?(l.gear>=13?'R'+(l.relic??0):l.gear?'G'+l.gear:''):'';
+      return `<div class="ot ${cls}" title="${esc(s.unit)}${s.player?' · '+esc(s.player):' · not filled'}">${unitPic(s,l)}<span class="un">${esc(s.unit)}</span>${s.player?`<span class="who">${esc(s.player)}</span>${lvl&&!me?`<span class="lv">${lvl}</span>`:''}`:`<span class="who none">Unfilled</span>`}</div>`};
+    out+=`<div class="opg"><div class="opg-h">${planetBadge(pl,op)}<b>${esc(pl)} · Operation ${esc(op)}${carry(a[0])}</b><span class="cnt${f===a.length?' full':''}">${me?`${mine} yours · `:''}${f}/${a.length}</span></div>
+      <div class="opg-b">${[...rows].sort((x,y)=>x[0]-y[0]).map(([r,list])=>`<div class="opg-row"><span class="rn">${r}</span>${list.sort((x,y)=>(x.slot??0)-(y.slot??0)).map(tile).join('')}</div>`).join('')}</div></div>`}
+  return out?`<div class="opgrid-wrap">${out}</div>`:'';
+}
+let MVIEW='list';   // with a name picked: their own list, or their slots on the operation grid
 function renderMember(){
   loadUnitPics();
   const p=WHO,cap=capFor(WHO);
@@ -1138,11 +1247,14 @@ function renderMember(){
     <div class="stat"><b>${mine.length}</b><span>across all phases</span></div>`;
   let html=`<div class="phrow">${RESULT.phases.map(ph=>`<button class="phchip" data-ph="${ph}" aria-pressed="${ph===PHASE}">Phase ${ph}<b>${mine.filter(s=>s.phase===ph).length}</b></button>`).join('')}</div>`;
   const g=new Map();ss.forEach(s=>{const k=s.planet+'\u0000'+s.op;if(!g.has(k))g.set(k,[]);g.get(k).push(s)});
+  if(ss.length)html+=`<div class="mview" role="group" aria-label="Show"><button type="button" class="phchip" data-mv="list" aria-pressed="${MVIEW==='list'}">My list</button><button type="button" class="phchip" data-mv="ops" aria-pressed="${MVIEW==='ops'}">On the operations</button></div>`;
   if(!ss.length)html+=`<p>Nothing for ${esc(p)} to place in phase ${PHASE}.</p>`;
+  if(MVIEW==='ops'&&ss.length){html+=opsGrid(phaseSlots(PHASE).sort(slotSort),p);g.clear()}
   for(const[k,a]of g){const[pl,op]=k.split('\u0000');
-    html+=`<div class="task"><h3>${esc(pl)}, operation ${esc(op)}${carry(a[0])}</h3><div class="utiles">${a.map(s=>unitTile(s,p)).join('')}</div></div>`}
+    html+=`<div class="task"><div class="taskh">${planetBadge(pl,op)}<h3>${esc(pl)}, operation ${esc(op)}${carry(a[0])}</h3>${roteMap(pl,false)}</div><div class="utiles">${a.map(s=>unitTile(s,p)).join('')}</div></div>`}
   $('#view').innerHTML=html;
-  $('#view').querySelectorAll('.phchip').forEach(b=>b.addEventListener('click',()=>{PHASE=+b.dataset.ph;render()}));
+  $('#view').querySelectorAll('.phchip[data-ph]').forEach(b=>b.addEventListener('click',()=>{PHASE=+b.dataset.ph;render()}));
+  $('#view').querySelectorAll('[data-mv]').forEach(b=>b.addEventListener('click',()=>{MVIEW=b.dataset.mv;render()}));
 }
 function render(){
   renderTrack();
@@ -1169,9 +1281,8 @@ function render(){
     html+=`<div class="plist">${list.map(([p,a])=>`<div class="pc"><h3><span>${esc(p)}${tierBadge(p)}</span><span class="n${a.length>capFor(p)?' over':''}">${a.length}</span></h3><ul>${a.map(s=>`<li>${esc(s.unit)}${s.gl?'<span class="gl">GL</span>':''}${tags(s)}<br><small>${esc(where(s))}</small>${carry(s)}</li>`).join('')}</ul></div>`).join('')}</div>`;
     if(idle.length)html+=`<p class="note" style="margin-top:12px">Nothing to place this phase: ${idle.map(esc).join(', ')}</p>`;
   }else if(VIEW==='ops'){
-    const g=new Map();ss.forEach(s=>{const k=s.planet+'\u0000'+s.op;if(!g.has(k))g.set(k,[]);g.get(k).push(s)});
-    for(const[k,a]of g){const[pl,op]=k.split('\u0000');const f=a.filter(s=>s.player).length;
-      html+=`<div class="opblock"><h3>${esc(pl)}, operation ${esc(op)}${carry(a[0])} <span class="note">${f}/${a.length}</span></h3><div class="scroll"><table><thead><tr>${a[0].row!=null?'<th>Row</th>':''}<th>Unit</th><th>Member</th></tr></thead><tbody>${a.map(s=>`<tr>${s.row!=null?`<td>${s.row}</td>`:''}<td>${esc(s.unit)}${s.gl?'<span class="gl">GL</span>':''}</td>${s.player?`<td>${esc(s.player)}${tags(s)}</td>`:'<td class="empty">Unfilled</td>'}</tr>`).join('')}</tbody></table></div></div>`}
+    loadUnitPics();
+    html+=opsGrid(ss,null);
   }else if(VIEW==='unfilled'){
     const u=ss.filter(s=>!s.player);
     html+=u.length?`<div class="scroll"><table><thead><tr><th>Planet</th><th>Op</th><th>Unit</th><th>Why</th></tr></thead><tbody>${u.map(s=>`<tr><td>${esc(s.planet)}</td><td>${esc(s.op)}</td><td>${esc(s.unit)}</td><td>${esc(s.reason)}</td></tr>`).join('')}</tbody></table></div>`:'<p>Every slot in this phase is filled.</p>';
@@ -1626,7 +1737,7 @@ async function copy(text,label){
   try{await navigator.clipboard.writeText(text);showMsg('#toolMsg','ok',label)}
   catch(e){showMsg('#toolMsg','err','Copy was blocked here. Select the text below and copy it.<textarea readonly style="margin-top:6px">'+esc(text)+'</textarea>')}
 }
-$('#who').addEventListener('change',e=>{WHO=e.target.value;render()});
+$('#who').addEventListener('change',e=>{if(e.target.value&&!WHO)MVIEW=VIEW==='ops'?'ops':'list';WHO=e.target.value;render()});   // picked on By operation: show their slots on the grid
 function discordText(){
   if(WHO){const a=phaseSlots(PHASE).filter(s=>s.player===WHO).sort(slotSort);
     return `**RotE Phase ${PHASE}: ${WHO}** (${a.length})\n`+a.map(s=>`• ${s.planet} op ${s.op}${s.row!=null?` row ${s.row}`:''}: ${s.unit}`).join('\n')}
@@ -1689,6 +1800,7 @@ async function openSchedule(){
       await putFile(path,JSON.stringify(all,null,1),`Set ${guildName()} TB phase times`,sha)},
     done:'Saved. Phase posts will follow these times.'})}
 addEventListener('DOMContentLoaded',()=>{(function mi(){if(!window.RaidTheme)return setTimeout(mi,50);RaidTheme.menuItem('officer','⏱ TB phase times',openSchedule)})()});
+$('#mapBtn').onclick=openMap;$('#mapClose').onclick=()=>$('#mapDlg').close();$('#mapDlg').addEventListener('click',e=>{if(e.target.id==='mapDlg')e.target.close()});
 (function hookAll(){if(!window.Officer)return setTimeout(hookAll,50);
   Officer.postButton($('#postAll'),()=>{
     if(DIRTY){showMsg('#toolMsg','err','Save and share these assignments first, so the post matches what members see.');return null}
