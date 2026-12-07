@@ -120,5 +120,11 @@
   "their_score": 26421,
   "source": "game",
   "opponent": "Zebra Starfighters"
+ },
+ "2026-12-07": {
+  "result": "loss",
+  "our_score": null,
+  "their_score": null,
+  "opponent": "Zebra Starfighters"
  }
 }
