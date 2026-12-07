@@ -21,6 +21,11 @@ nav { display: flex; gap: 4px; background: var(--surface); border: 1px solid var
 nav button { border: 0; background: transparent; color: var(--text-2); font: 700 11.5px var(--font-display); letter-spacing: .14em; text-transform: uppercase; padding: 9px 16px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
 nav button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 40%, transparent); }
 button:focus-visible, input:focus-visible, select:focus-visible, tr.click:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.potcell { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.potmini { width: 104px; height: 7px; border-radius: 999px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; display: flex; justify-content: flex-start; }
+.potmini i { display: block; height: 100%; border-radius: 999px; }
+.trendcell { display: grid; grid-template-columns: 112px auto; align-items: center; gap: 6px; }
+.trendcell > span { display: flex; }
 .potrow { display: grid; grid-template-columns: 150px minmax(0, 1fr) 92px; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--border); }
 .potrow:first-of-type { border-top: 0; }
 .potrow .sq b { display: block; color: var(--text); }
@@ -424,11 +429,14 @@ footer { color: var(--muted); font-size: 12px; margin-top: 28px; }
     ["rank", "#", "r", p => p.rank ?? "–"],
     ["name", "Player", "", p => `${esc(p.name)}${p.current ? "" : '<span class="former">left</span>'}`],
     ["last", "Latest", "r", p => `<span class="${target && p.last != null && p.last < target ? "below" : ""}" title="${target && p.last != null && p.last < target ? "Below target" : ""}">${fmt(p.last)}</span>`],
-    ...(data.potential_config ? [["potential", "Potential", "r", p => p.potential ? `<span title="Best their roster could score${p.potential.vs_last != null ? ` · latest is ${p.potential.vs_last.toFixed(0)}% of it` : ""}">${fmt(p.potential.score)}${p.potential.vs_last != null ? `<span class="sub"> ${p.potential.vs_last.toFixed(0)}%</span>` : ""}</span>` : '<span class="sub">–</span>']] : []),
+    ...(data.potential_config ? [["potential", "Potential", "r", p => { const t = p.potential; if (!t) return '<span class="sub">–</span>';
+      const pc = data.potential_config, v = t.vs_last, col = v == null ? "" : v >= pc.good_pct ? "var(--good)" : v >= pc.ok_pct ? "var(--warn)" : "var(--bad)";
+      return `<div class="potcell" title="Best their roster could score: ${fmt(t.score)}${v != null ? ` · latest ${fmt(p.last)} is ${v.toFixed(0)}% of it` : ""}"><div>${fmt(t.score)}${v != null ? `<span class="sub"> ${v.toFixed(0)}%</span>` : ""}</div>` +
+        `<div class="potmini" aria-hidden="true">${v != null ? `<i style="width:${Math.min(100, v)}%;background:${col}"></i>` : ""}</div></div>`; }]] : []),
     ...(target ? [["target", "Target", "", p => p.on_target == null ? '<span class="sub">–</span>' : p.on_target ? '<span class="badge b-good">✓ On target</span>' : `<span class="badge b-bad" title="${fmt(p.last)} against a target of ${fmt(target)}">✗ ${(p.below_pct ?? 0).toFixed(0)}% below</span>`],
       ["below_count", "Times below", "r", p => p.below_count == null ? "–" : `${p.below_count}<span class="sub"> of ${p.listed}</span>`]] : []),
     ["delta_pct", "vs prev", "r", p => `<span class="${dcls(p.delta)}">${signedPct(p.delta_pct)}</span>`],
-    ["trend_pct", "Trend", "", p => `${trendBadge(p)}${spark(p.scores)}`],
+    ["trend_pct", "Trend", "", p => `<div class="trendcell"><span>${trendBadge(p)}</span>${spark(p.scores)}</div>`],
     ["avg_recent", `Avg (last ${data.average_over_last})`, "r", p => fmt(p.avg_recent)],
     ["best", "Best", "r", p => fmt(p.best)],
     ["vs_estimate_pct", "vs estimate", "r", p => `<span class="${dcls(p.vs_estimate_pct)}" title="Actual vs WookieeBot estimate ${fmt(p.estimate)}">${signedPct(p.vs_estimate_pct)}</span>`],
