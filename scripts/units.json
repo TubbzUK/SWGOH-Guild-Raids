@@ -1,5 +1,5 @@
 {
-"_fetched": "2026-12-01T22:53:28+00:00",
+"_fetched": "2026-12-09T19:13:00+00:00",
 "_v": 2,
 "4LOM": {
 "name": "4-LOM",
@@ -183,6 +183,12 @@
 "img": "textures/tex.charui_bensolo.png",
 "conquest": true,
 "side": "L"
+},
+"BIBFORTUNA": {
+"name": "Bib Fortuna",
+"img": "textures/tex.charui_bibfortuna.png",
+"conquest": true,
+"side": "D"
 },
 "BIGGSDARKLIGHTER": {
 "name": "Biggs Darklighter",

@@ -928,6 +928,20 @@
 "kind": "Special",
 "zeta": 6
 },
+"specialskill_BIBFORTUNA01": {
+"unit": "BIBFORTUNA",
+"name": "Jabba Demands It",
+"kind": "Special",
+"zeta": 5,
+"omicron": 6,
+"mode": "GAC"
+},
+"specialskill_BIBFORTUNA02": {
+"unit": "BIBFORTUNA",
+"name": "The Benefits of Loyalty",
+"kind": "Special",
+"zeta": 6
+},
 "specialskill_BOBAFETTSCION01": {
 "unit": "BOBAFETTSCION",
 "name": "Dual Barrage",
@@ -2030,6 +2044,21 @@
 "omicron": 6,
 "mode": "GAC"
 },
+"uniqueskill_BIBFORTUNA01": {
+"unit": "BIBFORTUNA",
+"name": "Better Them Than Me",
+"kind": "Unique",
+"omicron": 6,
+"mode": "GAC"
+},
+"uniqueskill_BIBFORTUNA02": {
+"unit": "BIBFORTUNA",
+"name": "Majordomo",
+"kind": "Unique",
+"zeta": 5,
+"omicron": 6,
+"mode": "GAC"
+},
 "uniqueskill_BISHOP01": {
 "unit": "BISHOP",
 "name": "New Republic Officer",
@@ -2892,7 +2921,7 @@
 },
 "uniqueskill_JYNERSOUNDERCOVER01": {
 "unit": "JYNERSOUNDERCOVER",
-"name": "Rebellions are Built on Hope",
+"name": "Rebellions Are Built on Hope",
 "kind": "Unique",
 "zeta": 5,
 "omicron": 6,
@@ -2900,7 +2929,7 @@
 },
 "uniqueskill_JYNERSOUNDERCOVER02": {
 "unit": "JYNERSOUNDERCOVER",
-"name": "Time To Fight Is Now",
+"name": "Time to Fight Is Now",
 "kind": "Unique",
 "zeta": 5,
 "omicron": 6,
