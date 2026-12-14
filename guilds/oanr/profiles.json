@@ -1,21 +1,21 @@
 {
-"date": "2026-12-13",
+"date": "2026-12-14",
 "players": [
 {
 "name": "Aserius",
-"gp": 14229297,
-"gp_char": 9783614,
+"gp": 14221182,
+"gp_char": 9775499,
 "gp_ship": 4445683,
 "skill": 3499,
 "league": "Kyber",
 "division": 2,
 "mods": {
-"s10": 1013,
-"s15": 489,
+"s10": 999,
+"s15": 487,
 "s20": 294,
 "s25": 94,
-"six": 741,
-"mods": 1878
+"six": 740,
+"mods": 1848
 }
 },
 {
@@ -105,27 +105,27 @@
 },
 {
 "name": "cheeks",
-"gp": 14708680,
-"gp_char": 9617783,
+"gp": 14716363,
+"gp_char": 9625466,
 "gp_ship": 5090897,
 "skill": 3226,
 "league": "Kyber",
 "division": 3,
 "mods": {
-"s10": 1074,
+"s10": 1077,
 "s15": 590,
-"s20": 325,
+"s20": 326,
 "s25": 66,
-"six": 829,
+"six": 836,
 "mods": 2046
 }
 },
 {
 "name": "Chelli",
-"gp": 14794459,
-"gp_char": 9802234,
+"gp": 14803416,
+"gp_char": 9811191,
 "gp_ship": 4992225,
-"skill": 2748,
+"skill": 2786,
 "league": "Aurodium",
 "division": 3,
 "mods": {
@@ -139,9 +139,9 @@
 },
 {
 "name": "Creepin",
-"gp": 12291622,
+"gp": 12340324,
 "gp_char": 8032462,
-"gp_ship": 4259160,
+"gp_ship": 4307862,
 "skill": 2944,
 "league": "Aurodium",
 "division": 1,
@@ -159,7 +159,7 @@
 "gp": 14414189,
 "gp_char": 9541148,
 "gp_ship": 4873041,
-"skill": 3296,
+"skill": 3259,
 "league": "Kyber",
 "division": 3,
 "mods": {
@@ -207,9 +207,9 @@
 },
 {
 "name": "DarthShuka",
-"gp": 13589482,
-"gp_char": 8952504,
-"gp_ship": 4636978,
+"gp": 13607981,
+"gp_char": 8958196,
+"gp_ship": 4649785,
 "skill": 3220,
 "league": "Kyber",
 "division": 3,
@@ -275,19 +275,19 @@
 },
 {
 "name": "Doomskol",
-"gp": 10306905,
-"gp_char": 6597402,
+"gp": 10299340,
+"gp_char": 6589837,
 "gp_ship": 3709503,
 "skill": 3032,
 "league": "Kyber",
 "division": 4,
 "mods": {
-"s10": 392,
-"s15": 188,
-"s20": 94,
+"s10": 375,
+"s15": 184,
+"s20": 93,
 "s25": 23,
-"six": 272,
-"mods": 918
+"six": 269,
+"mods": 888
 }
 },
 {
@@ -380,7 +380,7 @@
 "gp": 14777461,
 "gp_char": 9795795,
 "gp_ship": 4981666,
-"skill": 2866,
+"skill": 2903,
 "league": "Aurodium",
 "division": 2,
 "mods": {
@@ -394,8 +394,8 @@
 },
 {
 "name": "Iceman2781",
-"gp": 14162703,
-"gp_char": 9353351,
+"gp": 14164905,
+"gp_char": 9355553,
 "gp_ship": 4809352,
 "skill": 3158,
 "league": "Kyber",
@@ -414,7 +414,7 @@
 "gp": 13513717,
 "gp_char": 8709329,
 "gp_ship": 4804388,
-"skill": 3009,
+"skill": 2972,
 "league": "Kyber",
 "division": 4,
 "mods": {
@@ -524,7 +524,7 @@
 "s15": 601,
 "s20": 270,
 "s25": 56,
-"six": 992,
+"six": 993,
 "mods": 2034
 }
 },
@@ -547,19 +547,19 @@
 },
 {
 "name": "Opus",
-"gp": 16248898,
-"gp_char": 10918510,
-"gp_ship": 5330388,
+"gp": 16252195,
+"gp_char": 10921200,
+"gp_ship": 5330995,
 "skill": 3448,
 "league": "Kyber",
 "division": 2,
 "mods": {
-"s10": 1443,
-"s15": 884,
-"s20": 393,
-"s25": 59,
-"six": 1349,
-"mods": 2063
+"s10": 1457,
+"s15": 897,
+"s20": 396,
+"s25": 60,
+"six": 1375,
+"mods": 2064
 }
 },
 {
@@ -567,7 +567,7 @@
 "gp": 6774410,
 "gp_char": 4305529,
 "gp_ship": 2468881,
-"skill": 2260,
+"skill": 2219,
 "league": "Bronzium",
 "division": 3,
 "mods": {
@@ -598,8 +598,8 @@
 },
 {
 "name": "Preece",
-"gp": 15608527,
-"gp_char": 10373296,
+"gp": 15611034,
+"gp_char": 10375803,
 "gp_ship": 5235231,
 "skill": 3221,
 "league": "Kyber",
@@ -632,8 +632,8 @@
 },
 {
 "name": "Rekt",
-"gp": 15416688,
-"gp_char": 10438425,
+"gp": 15419574,
+"gp_char": 10441311,
 "gp_ship": 4978263,
 "skill": 3273,
 "league": "Kyber",
@@ -643,25 +643,25 @@
 "s15": 339,
 "s20": 138,
 "s25": 29,
-"six": 823,
+"six": 824,
 "mods": 2046
 }
 },
 {
 "name": "Rikie1",
-"gp": 13533184,
-"gp_char": 9062078,
-"gp_ship": 4471106,
+"gp": 13544929,
+"gp_char": 9070187,
+"gp_ship": 4474742,
 "skill": 2875,
 "league": "Aurodium",
 "division": 2,
 "mods": {
-"s10": 738,
-"s15": 320,
-"s20": 142,
+"s10": 749,
+"s15": 326,
+"s20": 145,
 "s25": 37,
-"six": 484,
-"mods": 1647
+"six": 500,
+"mods": 1664
 }
 },
 {
@@ -669,9 +669,9 @@
 "gp": 12352934,
 "gp_char": 8068466,
 "gp_ship": 4284468,
-"skill": 2284,
+"skill": 2322,
 "league": "Bronzium",
-"division": 3,
+"division": 2,
 "mods": {
 "s10": 434,
 "s15": 202,
@@ -751,19 +751,19 @@
 },
 {
 "name": "TickTock",
-"gp": 14862051,
-"gp_char": 9879572,
-"gp_ship": 4982479,
+"gp": 14849528,
+"gp_char": 9872212,
+"gp_ship": 4977316,
 "skill": 3176,
 "league": "Kyber",
 "division": 3,
 "mods": {
-"s10": 678,
-"s15": 274,
-"s20": 102,
-"s25": 20,
-"six": 525,
-"mods": 2052
+"s10": 655,
+"s15": 260,
+"s20": 90,
+"s25": 17,
+"six": 506,
+"mods": 1998
 }
 },
 {
@@ -802,8 +802,8 @@
 },
 {
 "name": "Viggen",
-"gp": 14373932,
-"gp_char": 9556344,
+"gp": 14377445,
+"gp_char": 9559857,
 "gp_ship": 4817588,
 "skill": 2413,
 "league": "Aurodium",
