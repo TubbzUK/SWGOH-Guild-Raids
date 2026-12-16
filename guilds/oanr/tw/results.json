@@ -126,5 +126,12 @@
   "our_score": null,
   "their_score": null,
   "opponent": "Zebra Starfighters"
+ },
+ "2026-12-16": {
+  "result": "win",
+  "our_score": 15515,
+  "their_score": 14312,
+  "source": "game",
+  "opponent": "MollyWomp Rats"
  }
 }
