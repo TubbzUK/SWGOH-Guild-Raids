@@ -139,8 +139,8 @@
 },
 {
 "name": "Custardman",
-"gp": 14482274,
-"gp_char": 9609325,
+"gp": 14483414,
+"gp_char": 9610465,
 "gp_ship": 4872949,
 "skill": 3260,
 "league": "Kyber",
@@ -156,18 +156,18 @@
 },
 {
 "name": "D2RH",
-"gp": 14447811,
-"gp_char": 9502367,
+"gp": 14450211,
+"gp_char": 9504767,
 "gp_ship": 4945444,
 "skill": 3188,
 "league": "Kyber",
 "division": 3,
 "mods": {
 "s10": 1172,
-"s15": 621,
+"s15": 624,
 "s20": 332,
 "s25": 100,
-"six": 943,
+"six": 945,
 "mods": 2052
 }
 },
@@ -241,18 +241,18 @@
 },
 {
 "name": "Din Al",
-"gp": 17016353,
-"gp_char": 11503834,
-"gp_ship": 5512519,
+"gp": 17038975,
+"gp_char": 11518491,
+"gp_ship": 5520484,
 "skill": 3197,
 "league": "Kyber",
 "division": 3,
 "mods": {
-"s10": 1102,
+"s10": 1106,
 "s15": 531,
 "s20": 133,
 "s25": 23,
-"six": 796,
+"six": 801,
 "mods": 2063
 }
 },
@@ -496,19 +496,19 @@
 },
 {
 "name": "Obo Nâm",
-"gp": 14555882,
-"gp_char": 9645007,
-"gp_ship": 4910875,
+"gp": 14613603,
+"gp_char": 9682929,
+"gp_ship": 4930674,
 "skill": 3024,
 "league": "Kyber",
 "division": 4,
 "mods": {
-"s10": 1042,
-"s15": 472,
-"s20": 162,
-"s25": 34,
-"six": 1052,
-"mods": 1832
+"s10": 1091,
+"s15": 485,
+"s20": 167,
+"s25": 35,
+"six": 1082,
+"mods": 1902
 }
 },
 {
@@ -547,8 +547,8 @@
 },
 {
 "name": "Preece",
-"gp": 15631289,
-"gp_char": 10388420,
+"gp": 15633695,
+"gp_char": 10390826,
 "gp_ship": 5242869,
 "skill": 3296,
 "league": "Kyber",
@@ -581,8 +581,8 @@
 },
 {
 "name": "Rikie1",
-"gp": 13576635,
-"gp_char": 9097967,
+"gp": 13576652,
+"gp_char": 9097984,
 "gp_ship": 4478668,
 "skill": 2947,
 "league": "Aurodium",
@@ -632,8 +632,8 @@
 },
 {
 "name": "spudgun187 ren",
-"gp": 13710593,
-"gp_char": 9222008,
+"gp": 13710820,
+"gp_char": 9222235,
 "gp_ship": 4488585,
 "skill": 2985,
 "league": "Kyber",
@@ -737,9 +737,9 @@
 "gp": 12818728,
 "gp_char": 8402461,
 "gp_ship": 4416267,
-"skill": 2145,
+"skill": 2069,
 "league": "Carbonite",
-"division": 1,
+"division": 2,
 "mods": {
 "s10": 377,
 "s15": 222,
