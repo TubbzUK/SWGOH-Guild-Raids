@@ -139,5 +139,12 @@
   "our_score": null,
   "their_score": null,
   "opponent": "MollyWomp Rats"
+ },
+ "2026-12-20": {
+  "result": "loss",
+  "our_score": 11912,
+  "their_score": 21427,
+  "source": "game",
+  "opponent": "Polish Warlords"
  }
 }
