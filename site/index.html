@@ -89,6 +89,27 @@ th[data-sort]::after { content: " \2195"; color: var(--muted); }
 th.asc::after { content: " \2191"; color: var(--text); } th.desc::after { content: " \2193"; color: var(--text); }
 tbody tr { border-top: 1px solid var(--border); }
 tbody tr.click { cursor: pointer; } tbody tr.click:hover { background: var(--surface-2); }
+/* players below / on target: the whole row tinted */
+#pTable tbody tr.t-below td { background: color-mix(in srgb, var(--bad) 13%, transparent); }
+#pTable tbody tr.t-below td:first-child { box-shadow: inset 4px 0 0 var(--bad); }
+#pTable tbody tr.t-ok td { background: color-mix(in srgb, var(--good) 8%, transparent); }
+#pTable tbody tr.t-ok td:first-child { box-shadow: inset 4px 0 0 color-mix(in srgb, var(--good) 70%, transparent); }
+#pTable tbody tr.t-below:hover td { background: color-mix(in srgb, var(--bad) 20%, transparent); }
+#pTable tbody tr.t-ok:hover td { background: color-mix(in srgb, var(--good) 14%, transparent); }
+#pTable tbody tr.sel td { box-shadow: inset 0 0 0 9999px color-mix(in srgb, var(--accent) 10%, transparent); }
+.planlink { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--accent); font: 600 12px var(--font-ui); text-decoration: none; white-space: nowrap; }
+.planlink:hover { border-color: var(--accent); }
+/* the big hover card: latest vs potential, and vs target */
+.ptip { position: fixed; z-index: 60; pointer-events: none; width: 360px; max-width: calc(100vw - 24px); background-color: var(--bg); background-image: linear-gradient(var(--surface), var(--surface)); color: var(--text); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 12px 34px rgba(0,0,0,.28); padding: 14px 16px; }
+.ptip h4 { margin: 0 0 2px; font-size: 15px; }
+.ptip .sub { font-size: 12px; color: var(--muted); }
+.ptip .donuts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.ptip .dn { text-align: center; }
+.ptip .dn b { display: block; font-size: 12.5px; margin-top: 4px; }
+.ptip .dn span { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+.ptip .verdict { margin-top: 10px; font-size: 12.5px; padding: 7px 10px; border-radius: 9px; }
+.ptip .verdict.bad { background: color-mix(in srgb, var(--bad) 14%, transparent); }
+.ptip .verdict.good { background: color-mix(in srgb, var(--good) 14%, transparent); }
 tbody tr.sel { background: var(--surface-2); box-shadow: inset 3px 0 0 var(--accent); }
 td.name { font-weight: 600; }
 .former { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 6px; }
@@ -442,15 +463,52 @@ footer { color: var(--muted); font-size: 12px; margin-top: 28px; }
     ["vs_estimate_pct", "vs estimate", "r", p => `<span class="${dcls(p.vs_estimate_pct)}" title="Actual vs WookieeBot estimate ${fmt(p.estimate)}">${signedPct(p.vs_estimate_pct)}</span>`],
     ["played", "Raids", "r", p => `${p.played}/${p.listed}`],
     ["readiness", "Readiness", "", p => rCell(p.readiness)],
+    // Droid Destruction: a link to raid-planner.fyi, where a member enters their ally code for their best teams and advice
+    ...(data.raid_slug === "droid-destruction" ? [["plan", "Improve", "", p => p.current ? `<a class="planlink" href="https://raid-planner.fyi/plan" target="_blank" rel="noopener" title="Open raid-planner.fyi: enter ${esc(p.name)}'s ally code for their best 5 teams, mods and kill order">Raid planner ↗</a>` : ""]] : []),
   ];
   let pSort = { key: "last", dir: -1 }, selected = null, detailChart = null;
   const sortVal = (p, k) => k === "readiness" ? (p.readiness?.score ?? -1) : k === "potential" ? (p.potential?.score ?? -1) : k === "name" ? p.name.toLowerCase() : k === "target" ? (p.on_target == null ? -Infinity : p.on_target ? 1 : -(p.below_pct ?? 0)) : (p[k] ?? -Infinity);
+  // ---- hover card: two rings, latest score against potential and against the target ----
+  const ring = (pct, col, label) => { const r = 42, c = 2 * Math.PI * r, v = Math.max(0, Math.min(100, pct || 0));
+    return `<svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${r}" fill="none" stroke="${css("--surface-2")}" stroke-width="14"/>
+      <circle cx="55" cy="55" r="${r}" fill="none" stroke="${col}" stroke-width="14" stroke-dasharray="${(v / 100 * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 55 55)" stroke-linecap="${v > 0 && v < 100 ? "round" : "butt"}"/>
+      <text x="55" y="53" text-anchor="middle" font-size="19" font-weight="700" fill="${css("--text")}">${pct == null ? "–" : Math.round(pct) + "%"}</text><text x="55" y="70" text-anchor="middle" font-size="10.5" fill="${css("--muted")}">${label}</text></svg>`; };
+  let tipEl = null, tipTimer = null;
+  function showTip(p, e) {
+    if (!p || matchMedia("(hover: none)").matches) return;
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(() => {
+      const t = p.potential, last = p.last, pc = data.potential_config;
+      if (last == null && !t) return;
+      const vp = t && t.score && last != null ? last / t.score * 100 : null, vt = target && last != null ? last / target * 100 : null;
+      const pcol = vp == null ? css("--muted") : vp >= (pc?.good_pct ?? 75) ? css("--good") : vp >= (pc?.ok_pct ?? 50) ? css("--warn") : css("--bad");
+      const tcol = vt == null ? css("--muted") : vt >= 100 ? css("--good") : css("--bad");
+      const below = target && last != null && last < target;
+      const verdict = target && last != null ? (below
+        ? `<div class="verdict bad"><b>${fmt(target - last)} below target</b> (${(100 - vt).toFixed(0)}% short)${t ? (t.score >= target ? ". Their roster can reach it: they have " + fmt(t.score - last) + " still to gain." : ". Their roster can't reach the target yet (potential " + fmt(t.score) + ").") : ""}</div>`
+        : `<div class="verdict good"><b>On target</b>, ${fmt(last - target)} above it${t && vp != null ? ` · ${fmt(Math.max(0, t.score - last))} short of their potential` : ""}</div>`) : "";
+      if (!tipEl) { tipEl = document.createElement("div"); tipEl.className = "ptip"; tipEl.setAttribute("role", "tooltip"); document.body.appendChild(tipEl); }
+      tipEl.innerHTML = `<h4>${esc(p.name)}</h4><div class="sub">Latest ${last != null ? fmt(last) : "no score"}${t ? ` · potential ${fmt(t.score)}` : ""}${target ? ` · target ${fmt(target)}` : ""}</div>
+        <div class="donuts">${t ? `<div class="dn">${ring(vp, pcol, "of potential")}<b>${vp == null ? "No score yet" : vp >= 100 ? "At or over potential" : fmt(t.score - last) + " to potential"}</b><span>How close their score is to the best their roster could do</span></div>` : ""}
+          ${target ? `<div class="dn">${ring(vt, tcol, "of target")}<b>${vt == null ? "No score yet" : vt >= 100 ? "Target met" : fmt(target - last) + " to target"}</b><span>Their latest score against the ${fmt(target)} target</span></div>` : ""}</div>${verdict}`;
+      tipEl.style.display = "block"; moveTip(e);
+    }, 250);
+  }
+  function moveTip(e) { if (!tipEl || tipEl.style.display !== "block" || !e) return;
+    const w = tipEl.offsetWidth, h = tipEl.offsetHeight, x = e.clientX + 18 + w > innerWidth ? e.clientX - w - 18 : e.clientX + 18, y = Math.min(innerHeight - h - 10, Math.max(10, e.clientY - h / 2));
+    tipEl.style.left = x + "px"; tipEl.style.top = y + "px"; }
+  function hideTip() { clearTimeout(tipTimer); if (tipEl) tipEl.style.display = "none"; }
   function renderPlayers() {
     const q = $("#pSearch").value.toLowerCase(), cur = $("#pCurrent").checked, tr = $("#pTrend").value;
     const rows = players.filter(p => (!cur || p.current) && (!tr || p.trend === tr) && p.name.toLowerCase().includes(q))
       .sort((a, b) => { const x = sortVal(a, pSort.key), y = sortVal(b, pSort.key); return (x > y ? 1 : x < y ? -1 : 0) * pSort.dir; });
     $("#pTable").innerHTML = `<thead><tr>${pCols.map(([k, l, c]) => `<th data-sort="${k}" class="${c} ${pSort.key === k ? (pSort.dir > 0 ? "asc" : "desc") : ""}">${l}</th>`).join("")}</tr></thead>` +
-      `<tbody>${rows.map(p => `<tr class="click ${p.id === selected ? "sel" : ""}" data-id="${p.id}" tabindex="0">${pCols.map(([k, , c, f]) => `<td class="${c} ${k === "name" ? "name" : "num"}">${f(p)}</td>`).join("")}</tr>`).join("") || `<tr><td colspan="${pCols.length}" class="empty">No players match</td></tr>`}</tbody>`;
+      `<tbody>${rows.map(p => `<tr class="click ${p.id === selected ? "sel" : ""} ${target && p.current && p.last != null ? (p.last < target ? "t-below" : "t-ok") : ""}" data-id="${p.id}" tabindex="0">${pCols.map(([k, , c, f]) => `<td class="${c} ${k === "name" ? "name" : "num"}">${f(p)}</td>`).join("")}</tr>`).join("") || `<tr><td colspan="${pCols.length}" class="empty">No players match</td></tr>`}</tbody>`;
+    $("#pTable").querySelectorAll("a.planlink").forEach(a => a.addEventListener("click", e => e.stopPropagation()));
+    $("#pTable").querySelectorAll("tbody tr.click").forEach(tr => {
+      tr.addEventListener("mouseenter", e => showTip(players.find(p => p.id === tr.dataset.id), e));
+      tr.addEventListener("mousemove", moveTip); tr.addEventListener("mouseleave", hideTip);
+    });
     $("#pTable").querySelectorAll("th").forEach(th => th.onclick = () => { const k = th.dataset.sort; pSort = { key: k, dir: pSort.key === k ? -pSort.dir : (k === "name" ? 1 : -1) }; renderPlayers(); });
     $("#pTable").querySelectorAll("tbody tr.click").forEach(tr => { const open = () => { selected = openPlayerId = tr.dataset.id; renderPlayers(); showPlayer(players.find(p => p.id === selected)); }; tr.onclick = open; tr.onkeydown = e => { if (e.key === "Enter") open(); }; });
   }
