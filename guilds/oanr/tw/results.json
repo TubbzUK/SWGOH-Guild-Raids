@@ -146,5 +146,11 @@
   "their_score": 21427,
   "source": "game",
   "opponent": "Polish Warlords"
+ },
+ "2026-12-31": {
+  "result": "win",
+  "our_score": null,
+  "their_score": null,
+  "opponent": "Legiunea"
  }
 }
